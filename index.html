@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-MZ">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Acesso Especial – Plataforma Online</title>
+  <style>
+    body{
+      margin:0;
+      font-family:Arial,Helvetica,sans-serif;
+      background: linear-gradient(135deg, #3b2f00, #8b6a00, #1a1400);
+      height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:#ffffff;
+      text-align:center;
+    }
+    .box{
+      max-width:420px;
+      padding:30px 25px;
+      background:rgba(0,0,0,0.6);
+      border-radius:16px;
+      box-shadow:0 12px 35px rgba(0,0,0,0.6);
+    }
+    h1{
+      font-size:1.6em;
+      margin-bottom:10px;
+      color:#fbbf24;
+    }
+    .subtitle{
+      font-size:1.05em;
+      color:#fde68a;
+      margin-bottom:14px;
+      line-height:1.4;
+    }
+    .benefits{
+      font-size:0.95em;
+      color:#e5e7eb;
+      margin-bottom:20px;
+    }
+    .benefits div{
+      margin:6px 0;
+    }
+    .btn{
+      position:relative;
+      display:inline-block;
+      padding:16px 30px;
+      border-radius:999px;
+      font-weight:bold;
+      text-decoration:none;
+      color:#111;
+      background:linear-gradient(90deg,#facc15,#fb923c,#ef4444);
+      box-shadow:0 0 45px rgba(250,204,21,1);
+      animation:pulse 1.3s infinite;
+      overflow:hidden;
+    }
+    .btn::before{
+      content:"";
+      position:absolute;
+      top:-30px;
+      left:50%;
+      width:120px;
+      height:120px;
+      background:radial-gradient(circle, rgba(255,255,220,1), rgba(255,140,0,0.6), rgba(255,0,0,0));
+      transform:translateX(-50%);
+      filter:blur(12px);
+      animation:flames 0.45s infinite alternate;
+      z-index:-1;
+    }
+    @keyframes flames{
+      from{transform:translateX(-50%) scale(1);opacity:1}
+      to{transform:translateX(-50%) scale(1.8);opacity:0.4}
+    }
+    @keyframes pulse{
+      0%{transform:scale(1)}
+      50%{transform:scale(1.1)}
+      100%{transform:scale(1)}
+    }
+    .timer{
+      margin-top:18px;
+      font-size:1em;
+      color:#ff2d2d;
+      font-weight:bold;
+    }
+    .note{
+      margin-top:12px;
+      font-size:0.85em;
+      color:#d1d5db;
+    }
+    .social-proof{
+      margin-top:20px;
+      font-size:0.9em;
+      color:#fde68a;
+      min-height:22px;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>🚀 Plataforma online com bónus especial</h1>
+    <div class="subtitle">
+      Novos utilizadores podem ativar até <strong>300% de bónus</strong> criando conta agora.
+    </div>
+
+    <div class="benefits">
+      <div>✔️ Registo rápido e acesso imediato</div>
+      <div>✔️ Plataforma usada por milhares de utilizadores</div>
+    </div>
+
+    <a href="https://media1.placard.co.mz/redirect.aspx?pid=3699&bid=1690" target="_blank" class="btn">
+      🔥 Regista-te agora e ativa o bónus
+    </a>
+
+    <div class="timer">🔴 Bónus ativo para novos registos</div>
+    <div class="note">Condições aplicáveis na plataforma.</div>
+
+    <div class="social-proof" id="social-proof"></div>
+  </div>
+
+  <script>
+    const users = [
+      "João M.", "Maria F.", "Pedro S.", "Ana L.", "Carlos T.", "Sofia R.", "Miguel P.", "Beatriz N.",
+      "Rui C.", "Carla D.", "Tiago G.", "Patrícia H.", "Fábio J.", "Inês K.", "André V.", "Cláudia M.",
+      "Ricardo B.", "Marta Q.", "Diogo A.", "Joana Z.", "Lucas E.", "Helena O.", "Bruno F.", "Lúcia S."
+    ];
+
+    const proofElement = document.getElementById("social-proof");
+
+    function showRandomUser() {
+      const randomUser = users[Math.floor(Math.random() * users.length)];
+      proofElement.textContent = `${randomUser} já ativou o bónus dele!`;
+    }
+
+    // Troca a cada 3 segundos
+    showRandomUser(); // mostrar imediatamente
+    setInterval(showRandomUser, 3000);
+  </script>
+</body>
+</html>
